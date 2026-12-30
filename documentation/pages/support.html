@@ -271,6 +271,13 @@
   /* Opened outside the documentation tabs, the page paints its own background */
   html.is-standalone { background: var(--mint); min-height: 100%; }
 
+  /* Both prefixes share one right-aligned cell, so "-wednesday" never moves */
+  .TitlePrefix { display: inline-grid; justify-items: end; }
+  .TitlePrefix span { grid-area: 1 / 1; transition: opacity .5s ease, visibility .5s; }
+  .TitlePrefix span:last-child,
+  .TitlePrefix.ShowingProjects span:first-child { opacity: 0; visibility: hidden; }
+  .TitlePrefix.ShowingProjects span:last-child { opacity: 1; visibility: visible; }
+
   .PageHeader { position: relative; z-index: 60; }
 
   .ViewSwitch {
@@ -340,6 +347,17 @@
     font-family: var(--sans);
     font-size: 13px;
   }
+  /* margin-top lines this paragraph up with the one under the cards */
+  #ProjectsView p.intro { margin-top: 188px; text-align: center; }
+  @media (max-width: 640px) {
+    #ProjectsView p.intro { margin-top: 24px; }
+  }
+
+  /* The switch drops under the heading before the two can collide */
+  @media (max-width: 720px) {
+    .ViewSwitch { position: static; transform: none; margin: 0 auto; }
+  }
+
   .card-go.ProjectGo {
     border-radius: calc(var(--PanelRadius) - var(--PanelInset)); /* concentric with the panel */
     padding: 9px 10px;
@@ -349,7 +367,6 @@
 
   @media (max-width: 640px) {
     .Views { min-height: 0; }
-    .ViewSwitch { position: static; transform: none; margin: 0 auto; }
     .ProjectGrid { padding-top: 24px; }
   }
 
@@ -405,7 +422,7 @@
 </head>
 <body>
   <div class="PageHeader">
-    <h1 class="page-title">to-wednesday</h1>
+    <h1 class="page-title"><span class="TitlePrefix"><span>to</span><span>from</span></span>-wednesday</h1>
     <div class="ViewSwitch">
       <button type="button" id="FindButton" aria-pressed="true" onclick="ShowView('find')">find me online</button>
       <button type="button" id="ProjectsButton" aria-pressed="false" onclick="ShowView('projects')">other projects</button>
@@ -676,6 +693,7 @@
         <a class="card-go ProjectGo" href="/folio/" target="_blank" rel="noopener">view drawings</a>
       </div>
     </div>
+    <p class="intro">These are my current coding projects.</p>
   </div>
   </div>
 <script>
@@ -744,6 +762,7 @@ if (window.parent === window) document.documentElement.classList.add('is-standal
 
 function ShowView(ViewName) {
   var ShowProjects = ViewName === 'projects';
+  document.querySelector('.TitlePrefix').classList.toggle('ShowingProjects', ShowProjects);
   document.getElementById('FindView').hidden = ShowProjects;
   document.getElementById('ProjectsView').hidden = !ShowProjects;
   document.getElementById('FindButton').setAttribute('aria-pressed', String(!ShowProjects));

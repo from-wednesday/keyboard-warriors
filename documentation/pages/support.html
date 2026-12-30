@@ -321,6 +321,7 @@
   .ProjectPanel {
     --PanelRadius: 16px;
     --PanelInset: 8px;
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -363,6 +364,14 @@
     padding: 9px 10px;
     font-family: var(--mono);
     font-size: 12px;
+  }
+  /* Stretches the button's link over the whole panel. Giving .ProjectGo its
+     own position would shrink the click area back to the button. */
+  .card-go.ProjectGo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--PanelRadius);
   }
 
   @media (max-width: 640px) {

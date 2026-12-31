@@ -7885,7 +7885,7 @@ PagerEl.appendChild(PaginationWrap);
           '\n\nUser-reported conflict shortcuts:\n' + ShortcutList ;
           
         var Anchor = document.createElement('a');
-        Anchor.href = 'mailto:Wednesday%20Dessauer%20%3Cddessauer%40swin.edu.au%3E' +
+        Anchor.href = 'mailto:hello@from-wednesday.au' +
           '?subject=' + encodeURIComponent('Keyboard Warriors: user-found conflict report') +
           '&body=' + encodeURIComponent(EmailBody);
         Anchor.target = '_blank';
@@ -8407,7 +8407,7 @@ function dbgReport() {
   var body    = '\nBug report from Keyboard Warriors:\n\n' + dbgBuildReport() + '\n\nPlease describe the issue here:\n';
   var subject = 'Keyboard Warriors error report';
   var a = document.createElement('a');
-  a.href = 'mailto:Wednesday%20Dessauer%20%3Cddessauer%40swin.edu.au%3E?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  a.href = 'mailto:hello@from-wednesday.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   a.target = '_blank';
   a.rel = 'noopener';
   document.body.appendChild(a);
@@ -10458,7 +10458,7 @@ function _reportImpossibleQuestion() {
   var body    = '\nImpossible question report from Keyboard Warriors:\n\n' + report + '\n\nPlease describe the question and the problem:\n';
   var subject = 'Keyboard Warriors — impossible question report';
   var a = document.createElement('a');
-  a.href = 'mailto:Wednesday%20Dessauer%20%3Cddessauer%40swin.edu.au%3E?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  a.href = 'mailto:hello@from-wednesday.au?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   a.target = '_blank';
   a.rel = 'noopener';
   document.body.appendChild(a);
@@ -15658,7 +15658,7 @@ ReportNote.style.cursor = 'pointer';
 
 function _blurDiagnosticSendReport(EncodedSubject, EncodedBody) {
   var Anchor = document.createElement('a');
-  Anchor.href = 'mailto:Wednesday%20Dessauer%20%3Cddessauer%40swin.edu.au%3E?subject=' + EncodedSubject + '&body=' + EncodedBody;
+  Anchor.href = 'mailto:hello@from-wednesday.au?subject=' + EncodedSubject + '&body=' + EncodedBody;
   Anchor.target = '_blank';
   Anchor.rel = 'noopener';
   document.body.appendChild(Anchor);
@@ -17570,7 +17570,7 @@ var IsBetaBuild = document.title !== 'Keyboard Warriors';
     var Subject = encodeURIComponent('Keyboard Warriors: app support request');
     var Body    = encodeURIComponent("I'd like to request support for [app name - ideally include a link]. I hope you can add it to Keyboard Warriors.");
     var Anchor  = document.createElement('a');
-    Anchor.href     = 'mailto:Wednesday%20Dessauer%20%3Cddessauer%40swin.edu.au%3E?subject=' + Subject + '&body=' + Body;
+    Anchor.href     = 'mailto:hello@from-wednesday.au?subject=' + Subject + '&body=' + Body;
     Anchor.target   = '_blank';
     Anchor.rel      = 'noopener';
     document.body.appendChild(Anchor);
